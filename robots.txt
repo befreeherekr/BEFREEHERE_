@@ -1,4 +1,21 @@
+# 검색엔진과 AI 답변 서비스 모두 환영합니다.
 User-agent: *
 Allow: /
+
+# AI 검색·답변 (ChatGPT, Claude, Perplexity, Gemini 등)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Yeti
+User-agent: Bingbot
+Allow: /
+Disallow: /_lab/
 
 Sitemap: https://befreeherekr.com/sitemap.xml
