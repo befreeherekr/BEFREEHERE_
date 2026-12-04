@@ -87,7 +87,7 @@ html body .nav:not(.scrolled) .nav-keep{color:rgba(27,26,23,.82)!important;borde
 html body{overflow-x:clip!important}
 .nav{top:0;left:0;right:0;transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform}
 @media(max-width:768px){
-  html body .nav,html body .nav.scrolled{padding-top:.8rem;padding-bottom:.8rem;padding-left:1.1rem;padding-right:1.1rem;background:rgba(236,235,230,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:.5px solid rgba(125,95,42,.14);transition:none}
+  html body .nav,html body .nav.scrolled{padding-top:.8rem;padding-bottom:.8rem;padding-left:1.1rem;padding-right:1.1rem;background:rgba(236,235,230,.97);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:.5px solid rgba(125,95,42,.14);transition:none}
 }
 /* 「나를 남기는 방식」: 글자 링크 → 눈에 띄는 알약 버튼 (색은 기존 금빛) */
 html body .nav .nav-keep{display:inline-flex;align-items:center;font-size:12.5px;font-weight:500;letter-spacing:.02em;color:#5E4520!important;padding:9px 18px;border:.5px solid #7D5F2A!important;border-radius:100px;background:rgba(125,95,42,.12);margin-left:auto;margin-right:.7rem;transition:background .22s,color .22s}

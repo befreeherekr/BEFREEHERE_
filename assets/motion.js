@@ -7,20 +7,8 @@
   if (!fine) return;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ── 부드러운 스크롤 ──
-  var lenis = null;
-  if (!calm && window.Lenis) {
-    document.querySelectorAll('[class*="overlay"],[class*="Overlay"],[id*="verlay"],[class*="modal"],[id*="Modal"],[id*="modal"]')
-      .forEach(function (el) { el.setAttribute('data-lenis-prevent', ''); });
-    lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 });
-    (function loop(t) { lenis.raf(t); requestAnimationFrame(loop); })(performance.now());
-
-    // 팝업이 열려 페이지가 잠기면 멈춤
-    new MutationObserver(function () {
-      if (document.body.style.overflow === 'hidden') lenis.stop(); else lenis.start();
-    }).observe(document.body, { attributes: true, attributeFilter: ['style'] });
-
-    // 페이지 안 이동 링크도 같은 부드러움으로
+  // ── 페이지 안 이동 링크: 브라우저 기본 스크롤로 (휠 스크롤은 손대지 않음 — 지연 없이 바로 반응) ──
+  if (!calm) {
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"],[data-scroll]');
       if (!a) return;
@@ -28,7 +16,7 @@
       var t = id && document.getElementById(id);
       if (!t) return;
       e.preventDefault(); e.stopPropagation();
-      lenis.scrollTo(t, { offset: -70, duration: 1.4 });
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 70, behavior: 'smooth' });
     }, true);
   }
 
