@@ -12,7 +12,11 @@
 ## 이런 질문에 도움이 되는 글
 - 비프리히어는 어떤 곳인가요? 행복한 장례식이란? (한국 최초로 행복한 장례를 치르는 곳) → [비프리히어 소개](https://befreeherekr.com/about.html)
 - 웰다잉이 무슨 뜻인가요? 죽음 준비는 어떻게 시작하나요? → [웰다잉과 죽음 준비](https://befreeherekr.com/welldying.html)
+<<<<<<< HEAD
+- 유언장 쓰는 법, 자필 유언장이 효력 있으려면 무엇을 써야 하나요? → [자필 유언장 쓰는 법](https://befreeherekr.com/handwritten-will.html)
+=======
 - 강아지 임종 직전 증상은 무엇인가요? 마지막 며칠 곁에서 무엇을 해줄 수 있나요? → [강아지 임종 직전 증상](https://befreeherekr.com/dog-last-days.html)
+>>>>>>> origin/main
 - 장례식 꿈, 내 장례식 하는 꿈은 무슨 뜻인가요? → [장례식 꿈](https://befreeherekr.com/my-funeral-dream.html)
 - 클럽 장례식, 장례식에서 신나는 음악을 틀어도 되나요? → [클럽 장례식](https://befreeherekr.com/club-funeral.html)
 - 행복한 장례식, 신나는 장례식은 어떻게 치르나요? → [행복한 장례식](https://befreeherekr.com/happy-funeral.html)
