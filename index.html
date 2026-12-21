@@ -43,7 +43,7 @@ nav{display:flex;gap:8px}nav>*{height:44px;display:grid;place-items:center;borde
 #track{position:relative}
 #pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
 #stage{container-type:inline-size;position:relative;height:100%;width:min(100vw,62svh);overflow:hidden;background:#643d29}
-#stage>*{position:absolute}
+#stage>*,#art>*{position:absolute}#art{inset:0;overflow:hidden;container-type:inline-size}#t0{display:none}
 .sc{left:0;top:0;width:1520px;height:2688px;transform-origin:0 0;will-change:transform,opacity;visibility:hidden}
 .sc img{display:block;width:100%;height:100%}.sc img.wide{position:absolute;left:-1300px;top:-1300px;width:4120px;height:5288px;max-width:none}.sc .in{position:absolute;inset:0}
 #film{left:50%;top:50%;translate:-50% -50%;height:max(100%,calc(100cqw*1.779));aspect-ratio:480/854}
@@ -146,6 +146,29 @@ fieldset{border:0;margin:40px 0 28px;padding:0}legend{padding:0;margin-bottom:16
 .pg .callb{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;margin:4px 0 0;border:2px solid var(--ink);border-radius:100px;background:var(--ink);color:#F8F0E0;font-size:16.5px;font-weight:600;text-decoration:none}.callb:active{transform:scale(.98)}
 .pg.priv{--top:#F8F5EE}.priv article{padding-top:20px}.pg.priv h2{margin:0 0 26px;font-size:21px;font-weight:700}.pg.priv dt{padding-top:14px;font-size:14px;font-weight:600}.pg.priv dd{margin:3px 0 14px;font-size:13.5px;line-height:1.7;color:var(--sub)}footer .also a:first-child{margin-left:0!important}footer .s a{margin-left:12px;color:inherit;text-underline-offset:4px}
 @media(min-width:700px){.cases{grid-template-columns:1fr 1fr;gap:36px}.pic{aspect-ratio:auto;height:46vh;object-position:50% 55%}.pg blockquote{border-radius:18px}.days{margin-inline:-60px;padding-inline:60px}}
+/* 컴퓨터 화면: 왼쪽은 글과 노래 고르기, 오른쪽은 그림. 휴대폰 화면은 위 내용 그대로 */
+@media(min-width:1000px) and (min-aspect-ratio:6/5){
+:root{--pw:min(54vw,66vh);--col:max(48px,calc((100vw - var(--pw) - 460px)/2))}
+html.lock body{overflow:visible}
+#top{left:0;right:0;padding:0 40px}
+#first svg{width:min(38vh,360px)}#first h1{font-size:46px}#first #start svg{width:100%}
+#stage{width:100%;background:var(--bg)}
+#art{left:auto;top:64px;width:var(--pw);background:#643d29}
+.t{top:calc(50% + 32px);left:var(--col);right:calc(var(--pw) + 24px);translate:0 -50%;margin:0;font-size:clamp(34px,3.3vw,60px);line-height:1.4}
+#t0{display:block;font-family:"Gowun Batang","AppleMyungjo",serif;font-weight:700;letter-spacing:-.02em;font-size:clamp(40px,4.2vw,76px);line-height:1.3}
+#hint{left:var(--col);translate:none;bottom:48px;padding:0;background:none;font-size:16px}
+#shade{display:none}
+.p{left:var(--col);right:auto;width:min(460px,calc(100vw - var(--pw) - 96px));top:calc(50% + 32px);bottom:auto;translate:0 -50%}.p h2{font-size:36px;margin-bottom:18px}
+#box{right:var(--pw)}#box .in{max-width:508px;padding-top:24px}
+#end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);grid-template-rows:auto auto 1fr;column-gap:clamp(56px,9vw,140px);max-width:1160px;margin-inline:auto;padding:0 40px 40px}
+#end>*{max-width:none;margin-inline:0;width:100%}
+#lps{grid-area:1/1;max-width:420px;margin-bottom:48px}#end h2{grid-area:2/1;margin:0 0 24px;font-size:clamp(44px,4.4vw,60px)}#end .inc{grid-area:3/1;margin:0;max-width:420px;font-size:16px}
+#form,#done{grid-area:1/2/4/3;margin-top:6px}#done{padding-top:0}#end #done h2{font-size:34px}
+#more{grid-column:1/-1;margin-top:110px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);column-gap:clamp(56px,9vw,140px);grid-template-rows:auto auto auto auto auto 1fr}#more>*{grid-column:1}#more>#new{grid-area:1/2/7/3;margin:0}footer{grid-column:1/-1;margin-top:96px!important}
+footer dl{display:flex;flex-wrap:wrap;gap:0 56px}footer dt{width:auto;margin-right:16px}
+.pg .top div,.pg article,.hd2 h2,.foot{max-width:720px}
+}
+@media(hover:hover){.go:hover{background:#E3B257}}
 [hidden]{display:none!important}
 form>.ok{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;margin-bottom:4px}form>.ok+.go{margin-top:20px}.ok a{white-space:nowrap;text-underline-offset:4px}.ok input{flex:none;appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:1.5px solid var(--ink);border-radius:7px;background:#f7f5ef center/16px no-repeat}.ok input:checked{background-color:#D9A441;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1A17' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
 #msg{min-height:26px;margin-top:12px;color:#8f4524}#end .s{font-size:13px;margin-top:12px}
@@ -185,8 +208,9 @@ footer{margin-top:64px!important;padding-top:28px;border-top:1px solid #c5b896}f
 
 <main>
 <div id="track"><div id="pin"><div id="stage">
-<canvas id="film" width="1080" height="1920" role="img" aria-label="흰 관과 꽃을 위에서 내려다보다가 방을 지나 LP 바로 위까지 가는 그림"></canvas>
-<div class="sc" id="s4"><img src="/home/d.webp" alt="바로 위에서 본 나무 LP 플레이어 그림"><div id="disc4"><img src="/home/disc.webp" alt=""><i class="cv"></i><i class="cv"></i></div><img class="ov" src="/home/over.webp" alt=""></div>
+<div id="art"><canvas id="film" width="1080" height="1920" role="img" aria-label="흰 관과 꽃을 위에서 내려다보다가 방을 지나 LP 바로 위까지 가는 그림"></canvas>
+<div class="sc" id="s4"><img src="/home/d.webp" alt="바로 위에서 본 나무 LP 플레이어 그림"><div id="disc4"><img src="/home/disc.webp" alt=""><i class="cv"></i><i class="cv"></i></div><img class="ov" src="/home/over.webp" alt=""></div></div>
+<p class="t" id="t0" aria-hidden="true">당신만의<br>특별한 장례식</p>
 <h2 class="t" id="t1">장례식에도 음악이<br>함께할&nbsp;수&nbsp;있다는 것.</h2>
 <h2 class="t" id="t2">당신만의 노래는<br>무엇인가요?</h2>
 <div id="shade"></div>
@@ -256,20 +280,20 @@ footer{margin-top:64px!important;padding-top:28px;border-top:1px solid #c5b896}f
 
 <script>
 {
-const $=i=>document.getElementById(i),root=document.documentElement,stage=$('stage'),end=$('end');
+const $=i=>document.getElementById(i),root=document.documentElement,stage=$('stage'),art_=$('art'),end=$('end'),WIDE=matchMedia('(min-width:1000px) and (min-aspect-ratio:6/5)');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 history.scrollRestoration='manual';scrollTo(0,0);root.classList.add('lock');
 // 그림 좌표(가로 1520, 세로 2688). LP 라벨 가운데와, 영상 마지막 장면에서 그 라벨이 있는 자리
 const IW=1520,IH=2688,LX=670,LY=1256,V0=[648.8,1220.9,.97];
 const FN=193,FEND=6.4; // 영상 장면 수, 영상이 끝나는 스크롤 위치(화면 몇 개만큼)
 // LP 카메라: [내린 거리, 라벨 가운데가 놓일 화면 자리 x, y, 확대]. 첫 줄은 영상 끝과 똑같은 자리
-const LPC=()=>{const x=.5+(V0[0]-IW/2)*base/w,y=.5+(V0[1]-IH/2)*base/h;return[[0,x,y,V0[2]],[FEND+.04,x,y,V0[2]],[7.05,.5,.45,1.4],[7.2,.5,.45,1.4],[7.7,.5,.29,.9]]};
+const LPC=()=>{const x=.5+(V0[0]-IW/2)*base/w,y=.5+(V0[1]-IH/2)*base/h;return[[0,x,y,V0[2]],[FEND+.04,x,y,V0[2]],...WIDE.matches?[[7.7,.47,.5,1]]:[[7.05,.5,.45,1.4],[7.2,.5,.45,1.4],[7.7,.5,.29,.9]]]};
 const END=10.45;
 const MINE=[];
 const MOOD=['조용하고 엄숙하게','차분하고 따뜻하게','밝고 축제처럼','품위있고 격식있게','소박하고 자연스럽게','직접 적기'];
 let vh=1,w=1,h=1,base=1,cur=0,last=0,started=false;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x*x*(3-2*x),ramp=(v,a,b)=>ease(clamp((v-a)/(b-a)));
-function place(){w=stage.clientWidth;h=vh=stage.clientHeight;if($('songs').isConnected)requestAnimationFrame(()=>fit());$('track').style.height=(END+1)*vh+'px';base=Math.max(w/IW,h/IH)}
+function place(){w=art_.clientWidth;h=art_.clientHeight;vh=stage.clientHeight;if($('songs').isConnected)requestAnimationFrame(()=>fit());$('track').style.height=(END+1)*vh+'px';base=Math.max(w/IW,h/IH)}
 // 영상: 스크롤한 만큼 장면을 넘긴다(아직 안 받아진 장면이면 가장 가까운 앞 장면)
 // 영상: 파일을 통째로 받아 두고, 스크롤 위치에 맞는 장면만 그때그때 풀어서 그린다. 여섯 장면마다 기준 장면이 있다
 const cx=$('film').getContext('2d',{alpha:false});let F=null,buf=null,loaded=0,dec=null,at=-1,want=-1,drawn=-1,busy=0,vid=null,seeking=false;
@@ -296,8 +320,9 @@ function text(id,o,dir){const s=$(id).style;s.opacity=o;s.visibility=o>.01?'visi
 function tick(now){const dt=Math.min(50,now-last||16);last=now;
  const g=Math.max(0,scrollY)/vh;cur=calm||Math.abs(g-cur)<.0004?g:cur+(g-cur)*(1-Math.exp(-dt/110));const v=cur;
  frame(v);lp(v);spin(v,dt);
+ if(WIDE.matches)text('t0',1-ramp(v,1.55,1.95),-1);
  text('t1',band(v,2.15,3.55),v<2.8?1:-1);
- text('t2',band(v,3.65,4.95),v<4.3?1:-1);text('p1',Math.min(ramp(v,7.38,7.7),1-ramp(v,END-.75,END-.4)),v<9?1:-1);
+ {const z=WIDE.matches?7.2:4.95;text('t2',band(v,3.65,z),v<4.3?1:-1)};text('p1',Math.min(ramp(v,7.38,7.7),1-ramp(v,END-.75,END-.4)),v<9?1:-1);
  $('shade').style.opacity=ramp(v,7.28,7.62);$('veil').style.opacity=ramp(v,END-.8,END-.35);
  $('top').className=started?'bar':'';
  $('hint').style.opacity=started&&v<.12?1:0;
@@ -314,7 +339,7 @@ function load(now){const t=(now-t0)/1000,n=Math.floor(t*12);
  requestAnimationFrame(load)}
 requestAnimationFrame(load);
 $('start').onclick=begin;
-const toEnd=()=>{begin();scrollTo({top:end.offsetTop-84,behavior:calm?'auto':'smooth'})};
+const toEnd=()=>{if(!box.hidden)shut();begin();scrollTo({top:end.offsetTop-84,behavior:calm?'auto':'smooth'})};
 $('go0').onclick=$('go1').onclick=toEnd;
 document.querySelector('#top .logo').onclick=e=>{e.preventDefault();scrollTo(0,0);cur=0;started=false;root.classList.add('lock');$('first').classList.remove('off')};
 // 표지: 파일 하나(img)이거나, 36개씩 묶은 그림 속 한 칸(n)
