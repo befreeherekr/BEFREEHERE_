@@ -77,7 +77,7 @@ nav{display:flex;gap:8px}nav>*{height:44px;display:grid;place-items:center;borde
 .bar{display:flex;gap:8px}#q{flex:1;height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:100px;background:#f7f5ef;color:var(--ink);font:inherit;font-size:17px;-webkit-appearance:none;appearance:none}#q::-webkit-search-cancel-button{display:none}
 #shut{flex:none;width:48px;height:48px;padding:0;border:1px solid var(--ink);border-radius:100px;background:none;display:grid;place-items:center;font-size:15px}#shut.full{width:72px;background:#D9A441;font-weight:600}
 #form .go:disabled{opacity:.6}#msg a{color:inherit;text-underline-offset:3px}#cnt{margin:16px 2px 10px;font-size:14px;color:var(--sub)}
-#list{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:40px}
+#cnt:empty{margin:8px 0 0}#list{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:40px}
 .it{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:6px 2px;border:0;border-bottom:1px solid #d5cbb2;background:none;text-align:left}
 .it i{flex:none;width:54px;height:54px;border-radius:4px;background-size:600%}.it div{flex:1}.it b{display:block;font-weight:500;font-size:16px;line-height:1.35}.it span{font-size:14px;color:var(--sub)}
 /* 고른 노래와 예약 칸 */
@@ -343,7 +343,7 @@ const toEnd=()=>{if(!box.hidden)shut();begin();scrollTo({top:end.offsetTop-84,be
 $('go0').onclick=$('go1').onclick=toEnd;
 document.querySelector('#top .logo').onclick=e=>{e.preventDefault();scrollTo(0,0);cur=0;started=false;root.classList.add('lock');$('first').classList.remove('off')};
 // 표지: 파일 하나(img)이거나, 36개씩 묶은 그림 속 한 칸(n)
-const art=(e,c)=>{const n=c.n;e.style.backgroundImage=`url("${c.img||`/home/s${n/36|0}.jpg`}")`;e.style.backgroundSize=c.img?'cover':'600%';e.style.backgroundPosition=c.img?'center':`${n%36%6*20}% ${(n%36/6|0)*20}%`};
+const art=(e,c)=>{const n=c.n;if(!c.img&&n==null){e.style.background='radial-gradient(circle,var(--bg) 0 6%,var(--ink) 7% 10%,transparent 11%),#D9A441';return}e.style.background='';e.style.backgroundImage=`url("${c.img||`/home/s${n/36|0}.jpg`}")`;e.style.backgroundSize=c.img?'cover':'600%';e.style.backgroundPosition=c.img?'center':`${n%36%6*20}% ${(n%36/6|0)*20}%`};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 // 고른 노래(MINE, 세 곡까지). on 은 지금 LP에 올라가 있는 노래
 const MAX=3,svg=(p,w=20)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
@@ -364,27 +364,34 @@ function fit(){$('shade').style.height=$('p1').offsetHeight+150+'px'}
 function drag(e,r,i){e.preventDefault();const L=[...$('songs').children].slice(0,MINE.length),H=r.offsetHeight,y0=e.clientY,h=e.currentTarget;let to=i;h.setPointerCapture(e.pointerId);r.classList.add('drag');L.forEach(x=>x!==r&&x.classList.add('move'));
  h.onpointermove=m=>{const d=clamp(m.clientY-y0,-i*H-8,(L.length-1-i)*H+8);r.style.transform=`translateY(${d}px)`;to=clamp(Math.round(i+d/H),0,L.length-1);L.forEach((x,n)=>{if(x!==r)x.style.transform=n>i&&n<=to?`translateY(${-H}px)`:n<i&&n>=to?`translateY(${H}px)`:''})};
  h.onpointerup=h.onpointercancel=()=>{h.onpointermove=h.onpointerup=h.onpointercancel=null;r.classList.replace('drag','move');r.style.transform=`translateY(${(to-i)*H}px)`;setTimeout(()=>to===i?rows():move(i,to),200)}}
-// 노래 찾기: 최신 노래부터. 진짜 홈페이지처럼 바깥 연결이 되는 곳에서는 애플뮤직 전체에서 찾고, 안 되면 담아 둔 목록에서 찾는다
+// 노래 찾기: 담아 둔 목록을 먼저 보여주고 애플뮤직에서 찾은 노래를 더한다
 let ALL=[],ask=0,wait=0;const flat=x=>x.toLowerCase().replace(/[\s.,!?'’()\-]/g,'');
 const songs=fetch('/home/songs.json').then(r=>r.json()).then(d=>ALL=d.map(([t,a,y,n,e])=>({t,a,y,c:{n},k:flat(t+a+e)}))).catch(()=>{});
-// 애플뮤직 케이팝 인기곡을 그때그때 받아 와 첫 목록에 더한다(직접 고칠 필요 없음)
-let linked=null;const live=async()=>{if(linked!==null)return;linked=false;try{const j=await(await fetch('https://itunes.apple.com/us/rss/topsongs/limit=100/genre=51/json')).json();await songs;linked=true;const seen=new Set(ALL.map(o=>flat(o.t.split('(')[0])));
- for(const x of j.feed.entry){const t=x['im:name'].label,a=x['im:artist'].label,z=flat(t.split('(')[0]);if(seen.has(z))continue;seen.add(z);const d=x['im:releaseDate'].label;ALL.push({t,a,y:d.slice(0,4),d,c:{img:x['im:image'].at(-1).label.replace(/\/\d+x\d+/,'/400x400')},k:flat(t+a)})}
- ALL.sort((a,b)=>b.y-a.y);if(!box.hidden&&!$('q').value)look()}catch{}};
-function draw(L,msg){$('cnt').textContent=msg;$('list').scrollTop=0;$('list').replaceChildren(...L.map(o=>{const b=el('button','it'),i=el('i'),d=el('div');art(i,o.c);d.append(el('b','',o.t),el('span','',o.a+' · '+o.y));const k=el('span','ck');k.innerHTML=svg('M5 12.5l4.5 4.5L19 7.5',16);b.setAttribute('aria-pressed',MINE.some(x=>same(x,o)));b.append(i,d,k);b.onclick=()=>take(o,b);return b}))}
-async function look(){const q=$('q').value.trim(),me=++ask;clearTimeout(wait);await songs;if(me!==ask)return;const k=flat(q),L=k?ALL.filter(o=>o.k.includes(k)):[...ALL.filter(o=>o.c.n>215),...ALL.filter(o=>!(o.c.n>215)&&o.a!=='임영웅')];
- draw(L,k?(L.length?`${L.length}곡을 찾았어요. 최신 노래부터 보여드려요.`:'찾는 중이에요.'):'익숙한 노래부터 보여드려요.');if(!k)return;
- wait=setTimeout(async()=>{let W=[];try{const j=await(await fetch('https://itunes.apple.com/search?'+new URLSearchParams({term:q,country:'US',lang:'ko_kr',media:'music',entity:'song',limit:100}))).json();W=j.results.map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),d:x.releaseDate||'',c:{img:x.artworkUrl100.replace('100x100','400x400')}})).sort((a,b)=>b.d<a.d?-1:1)}catch{linked=linked||0}
-  if(me!==ask)return;const seen=new Set(L.map(o=>flat(o.t+o.a)));W=W.filter(o=>{const z=flat(o.t+o.a);return!seen.has(z)&&seen.add(z)});const R=[...L,...W].sort((a,b)=>b.y-a.y);draw(R,R.length?`${R.length}곡을 찾았어요. 최신 노래부터 보여드려요.`:linked?'찾는 노래가 없어요. 가수 이름으로 찾아보세요.':'지금은 애플뮤직에 연결되지 않아 담아 둔 노래에서만 찾아요.')},350)}
+// 첫 목록 맨 위는 한국 애플뮤직에서 많이 듣는 100곡(chart-sync.yml 이 매주 월요일 아침에 바꾼다)
+let linked=null,TOP=[];const live=async()=>{if(linked!==null)return;linked=false;try{const j=await(await fetch('/home/chart.json')).json();await songs;linked=true;const old=new Map(ALL.map(o=>[flat(o.t.split('(')[0]+o.a),o]));
+ TOP=j.map(([t,a,y,img])=>({t,a,y,c:{img},k:flat(t+a)}));const has=new Set(TOP.map(o=>flat(o.t.split('(')[0]+o.a)));ALL=[...TOP,...[...old].filter(([z])=>!has.has(z)).map(x=>x[1])];if(!box.hidden&&!$('q').value)look()}catch{linked=null}};
+function draw(L,msg,raw){$('cnt').textContent=msg;$('list').scrollTop=0;$('list').replaceChildren(...(raw?[...L,{t:raw,a:'적은 그대로 넣기',y:'',c:{},raw:1}]:L).map(o=>{const b=el('button','it'),i=el('i'),d=el('div');art(i,o.c);d.append(el('b','',o.t),el('span','',o.y?o.a+' · '+o.y:o.a));if(o.raw)b.classList.add('raw');const k=el('span','ck');k.innerHTML=svg('M5 12.5l4.5 4.5L19 7.5',16);b.setAttribute('aria-pressed',MINE.some(x=>same(x,o.raw?{t:o.t,a:'직접 적음'}:o)));b.append(i,d,k);b.onclick=()=>take(o,b);return b}))}
+// 애플뮤직은 짧은 시간에 여러 번 찾으면 잠깐 막는다. 한 번 찾은 것은 기억해 두고, 막히면 조금 쉬었다가 저절로 다시 찾는다
+const FOUND=new Map(),SING=/노래방|반주|karaoke|\bMR\b|instrumental|\(.*(여자|남자)?키.*\)|made famous|originally performed/i;
+async function apple(q){const k=flat(q);if(FOUND.has(k))return FOUND.get(k);const x=await fetch('https://itunes.apple.com/search?'+new URLSearchParams({term:q,country:'US',lang:'ko_kr',media:'music',entity:'song',limit:200}));if(!x.ok)throw 0;
+ const L=(await x.json()).results.filter(x=>x.trackName&&x.artworkUrl100).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),c:{img:x.artworkUrl100.replace('100x100','400x400')}})),W=[...L.filter(o=>!SING.test(o.t)),...L.filter(o=>SING.test(o.t))];FOUND.set(k,W);return W}
+// 찾은 말과 가장 잘 맞는 노래부터(애플뮤직 순서) 보여준다. 끝에는 적은 그대로 넣는 칸이 있다
+async function look(){const q=$('q').value.trim(),me=++ask;clearTimeout(wait);await songs;if(me!==ask)return;const k=flat(q);
+ if(!k){const F=ALL.filter(o=>o.c.n>215);draw([...TOP,...F,...ALL.filter(o=>o.c.n<216)].filter(o=>!o.a.includes('임영웅')),'');return}
+ const L=ALL.filter(o=>o.k.includes(k)),show=(W,msg)=>{const seen=new Set();draw([...L,...W].filter(o=>{const z=flat(o.t+o.a);return!seen.has(z)&&seen.add(z)}),msg,q)};
+ show([],'애플뮤직에서 찾는 중이에요.');if(/[ㄱ-ㅎㅏ-ㅣ]$/.test(q))return;
+ const go=async n=>{try{const W=await apple(q);if(me!==ask)return;show(W,'');const c=document.querySelectorAll('.it:not(.raw)').length;$('cnt').textContent=c?`${c}곡을 찾았어요. 없으면 맨 아래에서 직접 넣으세요.`:'찾는 노래가 없어요. 아래를 누르면 적은 그대로 넣을 수 있어요.'}
+  catch{if(me!==ask)return;if(n<6){$('cnt').textContent='애플뮤직에서 찾는 중이에요. 잠시만 기다려 주세요.';wait=setTimeout(go,[3,5,8,12,15,20][n]*1000,n+1)}else $('cnt').textContent='지금은 애플뮤직에서 찾지 못했어요. 아래를 누르면 적은 그대로 넣을 수 있어요.'}};
+ wait=setTimeout(go,FOUND.has(k)?0:600,0)}
 const box=$('box');let held=0;
 const shutLook=()=>{const b=$('shut');b.className=MINE.length?'full':'';b.setAttribute('aria-label',MINE.length?'완료':'닫기');if(MINE.length)b.textContent='완료';else b.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>`};
 function shut(){box.hidden=true;root.classList.remove('lock');scrollTo(0,held);$('find').focus({preventScroll:true})}
-$('find').onclick=()=>{held=scrollY;box.hidden=false;root.classList.add('lock');$('q').value='';shutLook();look();live()};
+$('find').onclick=()=>{held=scrollY;box.hidden=false;root.classList.add('lock');$('q').value='';shutLook();live();look()};
 $('shut').onclick=shut;$('q').oninput=look;box.onkeydown=e=>{if(e.key==='Escape')shut();if(e.key==='Enter'&&e.target.id==='q')$('q').blur()};
 // 고르면 표지가 LP 위에 놓인다. 다시 누르면 빠지고, 세 곡을 다 고르면 창이 닫힌다
-function take(o,b){const i=MINE.findIndex(x=>same(x,o));if(i>=0){MINE.splice(i,1);if(same(o,on))play(MINE[0]||null)}else{if(MINE.length>=MAX)return;MINE.push(o);play(o)}
+function take(o,b){if(o.raw)o={t:o.t,a:'직접 적음',y:'',c:{}};const i=MINE.findIndex(x=>same(x,o));if(i>=0){MINE.splice(i,1);if(same(o,on))play(MINE[0]||null)}else{if(MINE.length>=MAX)return;MINE.push(o);play(o)}
  b.setAttribute('aria-pressed',i<0);rows();$('cnt').textContent=`${MINE.length}곡 골랐어요. 세 곡까지 고를 수 있어요.`;shutLook();if(MINE.length===MAX&&i<0)setTimeout(shut,450)}
-rows();document.fonts.ready.then(fit);
+rows();document.fonts.ready.then(fit);live();
 // 안쪽 페이지: 주소 끝의 #about, #steps, #faq 로 열리고 뒤로 가기로 닫힌다
 let sheet=null,back=0,went=false;const PG=['about','steps','faq','blog','privacy'];
 function route(){const h=location.hash.slice(1),n=PG.includes(h)?$('pg-'+h):null;if(n===sheet)return;if(sheet)sheet.hidden=true;else if(!went)back=scrollY;sheet=n;
