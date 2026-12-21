@@ -431,7 +431,7 @@ $('shut').onclick=shut;$('q').oninput=look;box.onkeydown=e=>{if(e.key==='Escape'
 // 노래를 누르면 바로 정해진다: 창이 닫히고, 표지가 LP 가운데에 놓여 돌면서 그 노래가 나온다. 다음 노래도 한 곡씩 같은 방식(모두 세 곡까지)
 function take(o){let m=MINE.find(x=>same(x,o));if(!m){if(MINE.length>=MAX)return;MINE.push(m=o)}play(m);hear(m);rows();shut()}
 // 공유 그림(1080x1920): 맨 위 1번 노래의 앨범이 LP가 되고, 쪽지에 고른 노래들이 적힌다
-const card=$('card'),HOME='https://befreeherekr.com/?utm_source=share',SAY='나의 장례식 플레이리스트를 만들어봤어요.\n당신이라면 어떤 노래를 고르실래요?\n'+HOME;let shot=null,made=0;
+const card=$('card'),HOME='https://befreeherekr.com/?utm_source=share',SAY='나의 장례식 플레이리스트를 만들어봤어요.\n들어와서 함께 참여해보세요!\n'+HOME;let shot=null,made=0;
 const pic=(u,x)=>new Promise(r=>{const i=new Image;if(x)i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 const cover=c=>c.img?pic(c.img.replace('400x400','600x600'),1):c.n!=null?pic(`/home/s${c.n/36|0}.jpg`):null;
 async function paint(){const L=MINE.slice(),top=L[0],F=document.fonts,B='"Gowun Batang",serif';
