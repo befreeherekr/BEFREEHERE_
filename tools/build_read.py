@@ -6,7 +6,7 @@ import json, re, html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 posts = sorted(json.load(open(ROOT/'read/posts.json', encoding='utf-8')), key=lambda p: p['date'], reverse=True)
 e = html.escape
-ROOMS = {'living':('생전추모식','/living/'),'keepsake':('유골 커스텀','/keepsake/'),'funeral':('장례식','/funeral/')}
+ROOMS = {'living':('생전추모식','/living/'),'keepsake':('유골 커스텀','/keepsake/')}
 
 def card(p, dark=False):
     return (f'<a class="rd-c" href="{p["url"]}">'
