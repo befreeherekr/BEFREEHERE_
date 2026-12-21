@@ -1,0 +1,32 @@
+# 네이버 블로그에 새 글이 올라오면 글 모음(/read/), read/blog.json, llms.txt 에 저절로 넣는다
+name: 블로그 새 글 가져오기
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["hp/2026-12-21-blog-sync"]
+permissions:
+  contents: write
+  pages: write
+concurrency: blog-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/update_blog.py
+      - name: 바뀐 것이 있으면 올리기
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add read llms.txt living/index.html keepsake/index.html funeral/index.html
+          git diff --cached --quiet && { echo "새 글 없음"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "블로그 새 글 반영"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          python3 tools/indexnow.py || true

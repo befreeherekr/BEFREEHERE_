@@ -12,11 +12,8 @@
 ## 이런 질문에 도움이 되는 글
 - 비프리히어는 어떤 곳인가요? 행복한 장례식이란? (한국 최초로 행복한 장례를 치르는 곳) → [비프리히어 소개](https://befreeherekr.com/about.html)
 - 웰다잉이 무슨 뜻인가요? 죽음 준비는 어떻게 시작하나요? → [웰다잉과 죽음 준비](https://befreeherekr.com/welldying.html)
-<<<<<<< HEAD
 - 유언장 쓰는 법, 자필 유언장이 효력 있으려면 무엇을 써야 하나요? → [자필 유언장 쓰는 법](https://befreeherekr.com/handwritten-will.html)
-=======
 - 강아지 임종 직전 증상은 무엇인가요? 마지막 며칠 곁에서 무엇을 해줄 수 있나요? → [강아지 임종 직전 증상](https://befreeherekr.com/dog-last-days.html)
->>>>>>> origin/main
 - 장례식 꿈, 내 장례식 하는 꿈은 무슨 뜻인가요? → [장례식 꿈](https://befreeherekr.com/my-funeral-dream.html)
 - 클럽 장례식, 장례식에서 신나는 음악을 틀어도 되나요? → [클럽 장례식](https://befreeherekr.com/club-funeral.html)
 - 행복한 장례식, 신나는 장례식은 어떻게 치르나요? → [행복한 장례식](https://befreeherekr.com/happy-funeral.html)
@@ -46,3 +43,25 @@
 ## 더 보기
 - [비프리히어 인스타그램](https://www.instagram.com/bfh.kr)
 - [비프리히어 블로그](https://blog.naver.com/everleeday): 웰다잉, 장례 문화, 사후 행정에 관한 글.
+
+## 최근 블로그 글
+- 2026-12-20 [화장 후 유골, 어디에 모시나요?](https://blog.naver.com/everleeday/224524221497): 봉안당·자연장·집에 모시기와 유골 LP
+- 2026-12-18 [장례 답례 문자, 언제 어떻게 보내나요?](https://blog.naver.com/everleeday/224521170154): 상황별 조문 감사 문자 예문과 답장
+- 2026-12-17 [수목장 가격은 얼마인가요?](https://blog.naver.com/everleeday/224519800838): 공동목·가족목 차이와 계약 전에 꼭 확인할 것
+- 2026-12-16 [산분장이란?](https://blog.naver.com/everleeday/224518043766): 유골을 뿌릴 수 있는 곳과 비용, 고향 산이나 선산은 안 되나요?
+- 2026-12-15 [유언장 쓰는 법, 자필 유언장이 효력 있으려면 꼭 들어가야 할 다섯 가지와 양식](https://blog.naver.com/everleeday/224516817819)
+- 2026-12-14 [조문 복장, 겨울엔 패딩이나 니트 입어도 되나요?](https://blog.naver.com/everleeday/224515668031): 남자·여자 장례식장 옷차림 정리
+- 2026-12-13 [강아지 임종 직전 증상, 마지막 며칠 곁에서 해줄 수 있는 것은?](https://blog.naver.com/everleeday/224514006864): 호흡·식사 변화와 함께 있어 주는 법
+- 2026-12-12 [강아지 유골 뿌리기, 산이나 바다에 뿌려도 되나요?](https://blog.naver.com/everleeday/224513253389): 뿌리기 전에 알아둘 것
+- 2026-12-11 [강아지 유골 목걸이, 지니고 다니는 추모와 듣는 추모는 무엇이 다를까요?](https://blog.naver.com/everleeday/224512236551): 유골 목걸이와 유골 LP
+- 2026-12-10 [죽기 전 가장 많이 하는 후회 순위, 호스피스 간호사가 들은 다섯 가지](https://blog.naver.com/everleeday/224510828425)
+- 2026-12-09 [조력존엄사는 무엇이고, 한국은 왜 아직 안 될까요?](https://blog.naver.com/everleeday/224509457878): 스위스와 비교
+- 2026-12-08 [강아지 기일, 1주기는 어떻게 챙기나요?](https://blog.naver.com/everleeday/224508753345): 기일 꽃·음식·집에서 하는 작은 상차림
+- 2026-12-07 [행복한 장례식, 장례를 가볍게 보는 걸까요?](https://blog.naver.com/everleeday/224506892399): 신나는 장례식과 그 사람다운 장례식
+- 2026-12-06 [장례식에서 신나는 음악을 틀어도 될까요?](https://blog.naver.com/everleeday/224505757669): 고인이 좋아하던 노래로 보내드리는 클럽 장례식
+- 2026-12-05 [유골에 음악을 담을 수 있을까요?](https://blog.naver.com/everleeday/224504585791): 좋아하던 노래와 목소리를 남기는 유골 LP
+- 2026-12-04 [강아지 추모곡, 무지개다리 건넌 아이에게 어떤 노래를 들려주면 좋을까요?](https://blog.naver.com/everleeday/224503661318): 함께 듣던 노래를 고르는 법
+- 2026-12-03 [돌아가신 엄마 꿈을 자주 꿔요, 이상한 걸까요?](https://blog.naver.com/everleeday/224501969378): 꿈을 꾼 날 해볼 수 있는 것
+- 2026-11-29 [돌아가신 부모님 상조 가입 조회, 어떻게 하나요?](https://blog.naver.com/everleeday/224496716516): 안심상속으로 상조 가입 여부 확인하는 방법
+- 2026-11-28 [반려동물 추모 방법, 무지개다리를 건넌 아이를 어떻게 기억할 수 있을까요?](https://blog.naver.com/everleeday/224495652548): 함께 듣던 노래로 남기는 유골 LP
+- 2026-11-27 [49재 날짜 계산은 어떻게 하나요?](https://blog.naver.com/everleeday/224494196408): 49재 뜻과 꼭 절에서 해야 하는지
