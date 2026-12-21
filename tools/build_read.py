@@ -119,6 +119,7 @@ hub = f'''<!DOCTYPE html>
 .home a:hover{{color:#e5cd96;border-bottom-color:#e5cd96}}
 .home i{{font-style:normal;margin-left:.3rem}}
 </style>
+<script defer src="/assets/ga.js"></script>
 </head>
 <body>
 <nav class="nav">
