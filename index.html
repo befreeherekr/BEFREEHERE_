@@ -59,6 +59,9 @@ nav{display:flex;gap:8px}nav>*{height:44px;display:grid;place-items:center;borde
 .song b{font-weight:400}.song span{font-size:14px;color:var(--sub)}
 .song[aria-pressed=true] b{color:var(--rust);font-weight:700}
 .p .s{font-size:13px;margin:12px 0 14px;color:var(--sub)}
+.two{display:flex;gap:8px}.two .go{flex:1;width:auto}#ig{flex:none;display:flex;align-items:center;gap:7px;padding:0 17px;border:3px solid var(--ink);border-radius:100px;background:var(--bg);font-size:15px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}#ig:active{transform:scale(.98)}
+#card{position:fixed;inset:0;z-index:7;background:var(--bg);animation:up .32s cubic-bezier(.2,.8,.2,1);overflow-y:auto}#card .in{max-width:430px;min-height:100%;margin:0 auto;padding:14px 28px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#cx{align-self:flex-end;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--ink);border-radius:50%;background:none;display:grid;place-items:center}#pv{height:min(62vh,600px);aspect-ratio:9/16;background:#e0dccf;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #c5b896}#pv img{display:block;width:100%;height:100%}#cm{margin:0;min-height:66px;font-size:14px;color:var(--sub);text-align:center}#cgo:disabled{opacity:.5}
 #veil{inset:0;opacity:0;background:var(--bg);pointer-events:none}
 #hint{left:50%;translate:-50%;bottom:18px;margin:0;padding:7px 16px;border-radius:100px;white-space:nowrap;background:var(--bg);font-size:14px;transition:opacity .4s}
 
@@ -217,14 +220,15 @@ footer{margin-top:64px!important;padding-top:28px;border-top:1px solid #c5b896}f
 <h2 class="t" id="t1">장례식에도 음악이<br>함께할&nbsp;수&nbsp;있다는 것.</h2>
 <h2 class="t" id="t2">당신만의 노래는<br>무엇인가요?</h2>
 <div id="shade"></div>
-<section class="p" id="p1"><h2>노래를 직접 정해보세요.</h2><button id="find"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>노래나 가수 찾기</button><ul id="songs"></ul><p class="s" id="tip"></p><button class="go" id="go1">장례 미리 예약하기</button></section>
+<section class="p" id="p1"><h2>노래를 직접 정해보세요.</h2><button id="find"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>노래나 가수 찾기</button><ul id="songs"></ul><p class="s" id="tip"></p><div class="two"><button id="ig" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/></svg>인스타 공유</button><button class="go" id="go1">장례 미리 예약하기</button></div></section>
 <div id="veil"></div><p id="hint">아래로 내려보세요</p>
 </div></div></div>
 
 <div id="box" role="dialog" aria-modal="true" aria-label="노래 고르기" hidden><div class="in">
 <div class="bar"><input type="search" id="q" placeholder="노래나 가수 이름" autocomplete="off" enterkeyhint="search" aria-label="노래나 가수 이름"><button id="shut" aria-label="닫기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></div>
 <p class="s" id="cnt" role="status"></p><div id="self" hidden><label for="st">제목<input type="text" id="st" autocomplete="off" enterkeyhint="next" maxlength="80"></label><label for="sa">가수<input type="text" id="sa" autocomplete="off" enterkeyhint="done" maxlength="80"></label><p id="smsg" role="status"></p><button class="go" id="sok">이 노래 넣기</button></div><div id="list"></div></div></div>
-<section id="end">
+<div id="card" role="dialog" aria-modal="true" aria-label="인스타 스토리에 공유하기" hidden><div class="in"><button id="cx" aria-label="닫기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button><div id="pv"></div><button class="go" id="cgo" disabled>인스타 스토리에 올리기</button><p class="s" id="cm" role="status"></p></div></div>
+<section id="end" hidden>
 <div id="lps" role="group" aria-label="노래"></div>
 <h2>그 사람다운<br><b>장례를 만듭니다.</b></h2>
 <p class="inc">가족이 쓴 편지를 읽는 시간과 자유롭게 추모하는 시간, 분위기와 공간 연출, 생화 장식, 입관과 운구까지 장례 전반의 모든 서비스가 포함되어 있습니다.</p>
@@ -291,7 +295,8 @@ const IW=1520,IH=2688,LX=670,LY=1256,V0=[648.8,1220.9,.97];
 const FN=193,FEND=6.4; // 영상 장면 수, 영상이 끝나는 스크롤 위치(화면 몇 개만큼)
 // LP 카메라: [내린 거리, 라벨 가운데가 놓일 화면 자리 x, y, 확대]. 첫 줄은 영상 끝과 똑같은 자리
 const LPC=()=>{const x=.5+(V0[0]-IW/2)*base/w,y=.5+(V0[1]-IH/2)*base/h;return[[0,x,y,V0[2]],[FEND+.04,x,y,V0[2]],...WIDE.matches?[[7.7,.47,.5,1]]:[[7.05,.5,.45,1.4],[7.2,.5,.45,1.4],[7.7,.5,.29*vh/h,.9]]]};
-const END=10.45;
+const END=10.45,GATE=7.95; // GATE: 예약 버튼을 누르기 전에는 노래 고르는 화면까지만 내려간다
+let opened=false,going=0;
 const MINE=[];
 const MOOD=['조용하고 엄숙하게','차분하고 따뜻하게','밝고 축제처럼','품위있고 격식있게','소박하고 자연스럽게','직접 적기'];
 let vh=1,w=1,h=1,base=1,cur=0,last=0,started=false;
@@ -299,7 +304,7 @@ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x*x*(3-2*x),ramp=(v,a
 // 휴대폰은 주소창이 접히고 펴질 때마다 화면 높이가 바뀐다. 그때마다 길이를 다시 재면 보던 자리가 튀므로, 처음 잰 높이를 그대로 쓰고 폰을 돌릴 때만 다시 잰다
 const TOUCH=matchMedia('(pointer:coarse)').matches;
 function measure(){if(TOUCH){root.style.removeProperty('--h');root.style.setProperty('--h',stage.clientHeight+'px')}const at=scrollY/vh,was=vh;place();if(started&&was>1&&was!==vh&&at<END)scrollTo(0,at*vh)}
-function place(){w=art_.clientWidth;h=art_.clientHeight;vh=stage.clientHeight;if($('songs').isConnected)requestAnimationFrame(()=>fit());$('track').style.height=(END+1)*vh+'px';base=Math.max(w/IW,h/IH)}
+function place(){w=art_.clientWidth;h=art_.clientHeight;vh=stage.clientHeight;if($('songs').isConnected)requestAnimationFrame(()=>fit());$('track').style.height=((opened?END:GATE)+1)*vh+'px';base=Math.max(w/IW,h/IH)}
 // 영상: 스크롤한 만큼 장면을 넘긴다(아직 안 받아진 장면이면 가장 가까운 앞 장면)
 // 영상: 파일을 통째로 받아 두고, 스크롤 위치에 맞는 장면만 그때그때 풀어서 그린다. 여섯 장면마다 기준 장면이 있다
 const cx=$('film').getContext('2d',{alpha:false});let F=null,buf=null,loaded=0,dec=null,at=-1,want=-1,drawn=-1,busy=0,vid=null,seeking=false;
@@ -332,8 +337,9 @@ function tick(now){const dt=Math.min(50,now-last||16);last=now;
  $('shade').style.opacity=ramp(v,7.28,7.62);$('veil').style.opacity=ramp(v,END-.8,END-.35);
  $('top').className=started?'bar':'';
  $('hint').style.opacity=started&&v<.12?1:0;
- end.classList.toggle('open',v>END-.6);
+ end.classList.toggle('open',v>END-.6);if(v>END-1)going=0;if(opened&&!going&&g<GATE-.15&&v<GATE&&!sheet&&box.hidden&&card.hidden)gate(false);
  requestAnimationFrame(tick)}
+function gate(o){if(o===opened)return;opened=o;end.hidden=!o;place()}
 function begin(){if(started)return;measure();started=true;$('first').classList.add('off');root.classList.remove('lock')}
 // 로딩: 그림이 다 받아진 만큼 숫자가 오르고, LP 는 1초에 12번만 바뀐다
 let got=0,f=-1;const pics=[...document.querySelectorAll('.sc img')],t0=performance.now();
@@ -345,7 +351,7 @@ function load(now){const t=(now-t0)/1000,n=Math.floor(t*12);
  requestAnimationFrame(load)}
 requestAnimationFrame(load);
 $('start').onclick=begin;
-const toEnd=()=>{if(!box.hidden)shut();begin();scrollTo({top:end.offsetTop-84,behavior:calm?'auto':'smooth'})};
+const toEnd=()=>{if(!box.hidden)shut();begin();hold++;going=1;gate(true);setTimeout(()=>going=0,2500);scrollTo({top:end.offsetTop-84,behavior:calm?'auto':'smooth'})};
 $('go0').onclick=$('go1').onclick=toEnd;
 document.querySelector('#top .logo').onclick=e=>{e.preventDefault();scrollTo(0,0);cur=0;started=false;root.classList.add('lock');$('first').classList.remove('off')};
 // 표지: 파일 하나(img)이거나, 36개씩 묶은 그림 속 한 칸(n)
@@ -369,7 +375,7 @@ function rows(){$('songs').replaceChildren(...MINE.map((o,i)=>{const r=el('li','
   r.append(k,n);if(MINE.length>1)r.append(h);r.append(x);return r}),...Array.from({length:MAX-MINE.length},()=>{const r=el('li','row blank'),n=el('button','nm');n.append(el('b','','제목'),el('span','','가수'));n.setAttribute('aria-label','노래 고르기');n.onclick=()=>$('find').click();r.append(el('i'),n);return r}));
  $('tip').textContent=MINE.length>1?'오른쪽 두 줄을 잡고 끌면 순서가 바뀌어요.':MINE.length?`${MAX-MINE.length}곡 더 고를 수 있어요.`:'세 곡까지 고를 수 있어요.';
  mark();
- $('find').hidden=MINE.length>=MAX;
+ $('find').hidden=MINE.length>=MAX;$('ig').hidden=!MINE.length;
  $('lps').hidden=!MINE.length;$('lps').replaceChildren(...MINE.map(o=>{const d=el('div'),q=el('i'),k=el('u');art(k,o.c);q.append(k);d.append(q,el('b','',o.t),el('span','',o.a));return d}));$('lps').style.gridTemplateColumns=`repeat(${MINE.length||1},minmax(0,${MINE.length>2?'1fr':'150px'}))`;
  fit()}
 // 노래 칸 높이에 맞춰 아래쪽 바탕도 늘었다 줄었다 한다
@@ -383,14 +389,28 @@ const songs=fetch('/home/songs.json').then(r=>r.json()).then(d=>ALL=d.map(([t,a,
 // 첫 목록 맨 위는 한국 애플뮤직에서 많이 듣는 100곡(chart-sync.yml 이 매주 월요일 아침에 바꾼다)
 let linked=null,TOP=[];const live=async()=>{if(linked!==null)return;linked=false;try{const j=await(await fetch('/home/chart.json')).json();await songs;linked=true;const old=new Map(ALL.map(o=>[flat(o.t.split('(')[0]+o.a),o]));
  TOP=j.map(([t,a,y,img,p,id])=>({t,a,y,p,id,c:{img},k:flat(t+a)}));const has=new Set(TOP.map(o=>flat(o.t.split('(')[0]+o.a)));ALL=[...TOP,...[...old].filter(([z])=>!has.has(z)).map(x=>x[1])];if(!box.hidden&&!$('q').value)look()}catch{linked=null}};
-function draw(L){$('self').hidden=true;$('list').hidden=false;$('list').scrollTop=0;$('list').replaceChildren(...L.map(o=>{const b=el('button','it'),i=el('i'),d=el('div');art(i,o.c);d.append(el('b','',o.t),el('span','',o.y?o.a+' · '+o.y:o.a));const k=el('span','ck');k.innerHTML=svg('M5 12.5l4.5 4.5L19 7.5',16);b.setAttribute('aria-pressed',MINE.some(x=>same(x,o)));b.append(i,d,k);b.onclick=()=>take(o);return b}))}
+function draw(L){$('self').hidden=true;$('list').hidden=false;$('list').scrollTop=0;const item=o=>{const b=el('button','it'),i=el('i'),d=el('div');art(i,o.c);d.append(el('b','',o.t),el('span','',o.y?o.a+' · '+o.y:o.a));const k=el('span','ck');k.innerHTML=svg('M5 12.5l4.5 4.5L19 7.5',16);b.setAttribute('aria-pressed',MINE.some(x=>same(x,o)));b.append(i,d,k);b.onclick=()=>take(o);return b};
+ // 많이 찾아도 버벅이지 않게 60곡씩, 아래로 내리면 이어서 보여준다
+ let n=60;$('list').replaceChildren(...L.slice(0,n).map(item));$('list').onscroll=()=>{const e=$('list');if(n<L.length&&e.scrollTop+e.clientHeight>e.scrollHeight-900){e.append(...L.slice(n,n+60).map(item));n+=60}}}
 // 애플뮤직은 짧은 시간에 여러 번 찾으면 잠깐 막는다. 한 번 찾은 것은 기억해 두고, 막히면 조금 쉬었다가 저절로 다시 찾는다
-const FOUND=new Map(),SING=/노래방|반주|karaoke|\bMR\b|instrumental|\(.*(여자|남자)?키.*\)|made famous|originally performed/i;
-async function apple(q){const k=flat(q);if(FOUND.has(k))return FOUND.get(k);const x=await fetch('https://itunes.apple.com/search?'+new URLSearchParams({term:q,country:'US',lang:'ko_kr',media:'music',entity:'song',limit:200}));if(!x.ok)throw 0;
- const L=(await x.json()).results.filter(x=>x.trackName&&x.artworkUrl100).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,id:x.trackId,c:{img:x.artworkUrl100.replace('100x100','400x400')}})),W=[...L.filter(o=>!SING.test(o.t)),...L.filter(o=>SING.test(o.t))];FOUND.set(k,W);return W}
+const FOUND=new Map(),HALF=new Map(),SING=/노래방|반주|karaoke|\bMR\b|instrumental|\(.*(여자|남자)?키.*\)|made famous|originally performed/i;
+const api=async(p,o)=>{const x=await fetch(`https://itunes.apple.com/${p}?`+new URLSearchParams({lang:'ko_kr',...o}));if(!x.ok)throw 0;return(await x.json()).results};
+const songOf=(x,u=x)=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,id:x.trackId,c:{img:x.artworkUrl100.replace('100x100','400x400')},k:flat(x.trackName+x.artistName+u.trackName+u.artistName)});
+const isSong=x=>x.kind==='song'&&x.trackName&&x.artworkUrl100;
+// 잘 맞는 순서: 찾은 말이 다 들어 있는 노래, 제목이 똑같은 노래가 위로. 노래방 반주는 맨 아래로
+function rank(q,L){const w=q.split(/\s+/).map(flat).filter(Boolean),k=flat(q),s=o=>{const t=flat(o.t);return w.filter(x=>o.k.includes(x)).length/w.length*4+(t===k||w.includes(t)?2:0)-(SING.test(o.t+o.a)?9:0)};return L.map(o=>[s(o),o]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+// 한국 애플뮤직은 찾기를 막아 두어서, 다른 나라에서 찾은 곡 번호와 가수 번호로 한국 애플뮤직에 다시 물어본다(한국어 제목 + 그 가수의 노래들)
+async function apple(q,early){const k=flat(q);if(FOUND.has(k))return FOUND.get(k);const S=c=>api('search',{term:q,country:c,media:'music',entity:'song',limit:200}).then(R=>R.filter(isSong));
+ const R=HALF.get(k)||await S('US');HALF.set(k,R);if(R.length)early(R.map(x=>songOf(x)));
+ if(R.length<60){const has=new Set(R.map(x=>x.trackId));R.push(...(await S('JP').catch(()=>[])).filter(x=>!has.has(x.trackId)))}
+ let A=[...new Set(R.slice(0,12).map(x=>x.artistId))].slice(0,2);if(!A.length)A=(await api('search',{term:q,country:'KR',media:'music',entity:'musicArtist',limit:2})).map(x=>x.artistId);
+ if(!A.length){FOUND.set(k,[]);return[]}
+ const K=(await api('lookup',{id:[...A,...R.slice(0,200).map(x=>x.trackId)].join(),country:'KR',entity:'song',limit:200})).filter(isSong),kr=new Map(K.map(x=>[x.trackId,x])),was=new Set(R.map(x=>x.trackId)),nm=new Map(R.map(x=>[x.artistId,x.artistName])),w=q.split(/\s+/).map(flat).filter(Boolean);
+ const more=K.filter(x=>!was.has(x.trackId)).map(x=>songOf(x,{trackName:'',artistName:nm.get(x.artistId)||''})).filter(o=>!R.length||w.some(x=>o.k.includes(x)));
+ const W=rank(q,[...R.map(x=>songOf(kr.get(x.trackId)||x,x)),...more]);FOUND.set(k,W);return W}
 // 찾은 말과 가장 잘 맞는 노래부터(애플뮤직 순서) 보여준다. 없는 노래는 제목과 가수를 직접 입력한다
 function say(n){const b=el('button','','직접 입력');b.type='button';b.onclick=()=>{ask++;clearTimeout(wait);$('cnt').textContent='';$('list').hidden=true;$('self').hidden=false;$('smsg').textContent='';$('st').value=$('sa').value='';$('st').focus()};
- $('cnt').replaceChildren(n?`${n}곡을 찾았어요. 없다면 `:n===0?'찾는 노래가 없어요. ':'',b,'하실 수 있어요.')}
+ $('cnt').replaceChildren(n?`${n.toLocaleString()}곡을 찾았어요. 없다면 `:n===0?'찾는 노래가 없어요. ':'',b,'하실 수 있어요.')}
 function put(){const t=$('st').value.trim(),a=$('sa').value.trim(),i=t?a?'':'sa':'st';if(i){$('smsg').textContent=i==='st'?'제목을 적어주세요.':'가수를 적어주세요.';$(i).focus();return}
  const o={t,a,y:'',c:{}};if(!MINE.some(x=>same(x,o))&&MINE.length<MAX)MINE.push(o);play(o);hush();rows();shut()}
 $('sok').onclick=put;$('st').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('sa').focus()}};$('sa').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();put()}};
@@ -398,16 +418,42 @@ async function look(){const q=$('q').value.trim(),me=++ask;clearTimeout(wait);aw
  if(!k){const F=ALL.filter(o=>o.c.n>215);draw([...TOP,...F,...ALL.filter(o=>o.c.n<216)].filter(o=>!o.a.includes('임영웅')));return}
  const L=ALL.filter(o=>o.k.includes(k)),show=W=>{const seen=new Set();L.forEach(o=>{if(!o.p){const x=W.find(x=>flat(x.t+x.a)===flat(o.t+o.a));if(x){o.p=x.p;o.id=x.id}}});const R=[...L,...W].filter(o=>{const z=flat(o.t+o.a);return!seen.has(z)&&seen.add(z)});draw(R);return R.length};
  show([]);if(/[ㄱ-ㅎㅏ-ㅣ]$/.test(q))return;
- const go=async n=>{try{const W=await apple(q);if(me===ask)say(show(W))}catch{if(me!==ask)return;say();if(n<6)wait=setTimeout(go,[3,5,8,12,15,20][n]*1000,n+1)}};
+ const go=async n=>{try{const W=await apple(q,E=>{if(me===ask)show(E)});if(me===ask)say(show(W))}catch{if(me!==ask)return;say();if(n<6)wait=setTimeout(go,[3,5,8,12,15,20][n]*1000,n+1)}};
  wait=setTimeout(go,FOUND.has(k)?0:600,0)}
 const box=$('box');let held=0;
 // 자판이 내려가면서 화면이 밀리는 폰이 있어, 손을 대기 전까지 잠깐 보던 자리를 지킨다
-function stay(y){let on=1;const off=()=>on=0;addEventListener('touchstart',off,{once:true,passive:true});addEventListener('wheel',off,{once:true,passive:true});scrollTo(0,y);[60,180,360].forEach(t=>setTimeout(()=>{if(on&&Math.abs(scrollY-y)>2)scrollTo(0,y)},t));setTimeout(()=>{removeEventListener('touchstart',off);removeEventListener('wheel',off)},400)}
+let hold=0;
+function stay(y){const me=++hold;let on=1;const off=()=>on=0;addEventListener('touchstart',off,{once:true,passive:true});addEventListener('wheel',off,{once:true,passive:true});scrollTo(0,y);[60,180,360].forEach(t=>setTimeout(()=>{if(on&&me===hold&&Math.abs(scrollY-y)>2)scrollTo(0,y)},t));setTimeout(()=>{removeEventListener('touchstart',off);removeEventListener('wheel',off)},400)}
 function shut(){document.activeElement?.blur();box.hidden=true;root.classList.remove('lock');stay(held);if(!TOUCH)$('find').focus({preventScroll:true})}
 $('find').onclick=()=>{held=scrollY;box.hidden=false;root.classList.add('lock');$('q').value='';live();look()};
 $('shut').onclick=shut;$('q').oninput=look;box.onkeydown=e=>{if(e.key==='Escape')shut();if(e.key==='Enter'&&e.target.id==='q')$('q').blur()};
 // 노래를 누르면 바로 정해진다: 창이 닫히고, 표지가 LP 가운데에 놓여 돌면서 그 노래가 나온다. 다음 노래도 한 곡씩 같은 방식(모두 세 곡까지)
 function take(o){let m=MINE.find(x=>same(x,o));if(!m){if(MINE.length>=MAX)return;MINE.push(m=o)}play(m);hear(m);rows();shut()}
+// 인스타 스토리 그림(1080x1920): 지금 LP에 올라간 앨범과 고른 노래들
+const card=$('card'),HOME='https://befreeherekr.com/?utm_source=instagram&utm_medium=story&utm_campaign=playlist';let shot=null,made=0;
+const pic=(u,x)=>new Promise(r=>{const i=new Image;if(x)i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+const cover=c=>c.img?pic(c.img.replace('400x400','600x600'),1):c.n!=null?pic(`/home/s${c.n/36|0}.jpg`):null;
+async function paint(){const L=MINE.slice(),top=on||L[0],txt=L.map(o=>o.t+o.a).join('')+'비프리히어befreeherekr.com',F=document.fonts;
+ const[bg,disc,over,...cv]=await Promise.all([pic('/home/d.webp'),pic('/home/disc.webp'),pic('/home/over.webp'),...L.map(o=>cover(o.c))].concat([F.load('700 66px "Gowun Batang"','나의 장례식 플레이리스트'),F.load('600 42px Pretendard',txt),F.load('400 31px Pretendard',txt)].map(p=>p.catch(()=>{}))));
+ const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d'),s=.83,cx=540,z=(3-L.length)*55,cy=590+z,round=(i,o,x,y,R)=>{g.save();g.beginPath();g.arc(x,y,R,0,7);g.clip();if(i){const n=o.c.n,q=o.c.img?i.width:i.width/6;g.drawImage(i,o.c.img?0:n%6*q,o.c.img?0:(n%36/6|0)*q,q,q,x-R,y-R,2*R,2*R)}else{g.fillStyle='#D9A441';g.fillRect(x-R,y-R,2*R,2*R)}g.restore()};
+ g.fillStyle='#ECEBE6';g.fillRect(0,0,1080,1920);if(bg)g.drawImage(bg,cx-LX*s,cy-LY*s,IW*s,IH*s);
+ const D=1080*s,dx=cx-(LX-130)*s,dy=cy-(LY-716)*s;if(disc)g.drawImage(disc,dx,dy,D,D);round(cv[L.indexOf(top)],top,cx,cy,215*s);g.fillStyle='#1B1A17';g.beginPath();g.arc(cx,cy,14,0,7);g.fill();if(over)g.drawImage(over,dx,dy,D,D);
+ const G=g.createLinearGradient(0,930+z,0,1110+z);G.addColorStop(0,'rgba(236,235,230,0)');G.addColorStop(1,'#ECEBE6');g.fillStyle=G;g.fillRect(0,930+z,1080,180);g.fillStyle='#ECEBE6';g.fillRect(0,1109+z,1080,811);
+ const cut=(t,m)=>{if(g.measureText(t).width<=m)return t;while(t&&g.measureText(t+'…').width>m)t=t.slice(0,-1);return t+'…'};
+ g.fillStyle='#1B1A17';g.textAlign='center';g.font='700 66px "Gowun Batang",serif';g.fillText('나의 장례식 플레이리스트',540,1190+z);g.textAlign='left';
+ L.forEach((o,i)=>{const y=1300+z+i*124;round(cv[i],o,170,y,44);g.lineWidth=3;g.strokeStyle='#1B1A17';g.beginPath();g.arc(170,y,44,0,7);g.stroke();g.fillStyle='#1B1A17';g.font='600 42px Pretendard,sans-serif';g.fillText(cut(o.t,700),244,y-4);g.fillStyle='#57513f';g.font='400 31px Pretendard,sans-serif';g.fillText(cut(o.a,700),244,y+38);if(i<L.length-1){g.fillStyle='#c5b896';g.fillRect(126,y+61,828,2)}});
+ g.textAlign='center';g.fillStyle='#57513f';g.font='600 33px Pretendard,sans-serif';g.fillText('비프리히어  befreeherekr.com',540,1300+z+L.length*124+36);
+ return new Promise((r,x)=>c.toBlob(b=>b?r(b):x(),'image/png'))}
+const canShare=()=>!!(shot&&navigator.canShare&&navigator.canShare({files:[shot]}));
+$('ig').onclick=async()=>{held=scrollY;card.hidden=false;root.classList.add('lock');$('pv').replaceChildren();$('cgo').disabled=true;$('cm').textContent='';const me=++made;
+ try{const b=await paint();if(me!==made)return;shot=new File([b],'나의-장례식-플레이리스트.png',{type:'image/png'});const i=el('img');i.alt='나의 장례식 플레이리스트: '+MINE.map(o=>`${o.t} ${o.a}`).join(', ');i.src=URL.createObjectURL(b);$('pv').replaceChildren(i);$('cgo').disabled=false;
+  $('cgo').textContent=canShare()?'인스타 스토리에 올리기':'사진 저장하기';$('cm').textContent=canShare()?'누르면 뜨는 창에서 인스타그램, 스토리를 차례로 골라주세요.':TOUCH?'버튼이 안 되면 사진을 길게 눌러 저장한 뒤 스토리에 올려주세요.':'저장한 사진을 스토리에 올려주세요.'}catch{if(me===made)$('cm').textContent='그림을 만들지 못했어요. 닫고 다시 눌러주세요.'}};
+$('cgo').onclick=async()=>{const say=ok=>$('cm').textContent=ok?'홈페이지 주소도 복사해 두었어요. 스토리에서 스티커, 링크를 차례로 누르고 붙여넣어 주세요.':'누르면 뜨는 창에서 인스타그램, 스토리를 차례로 골라주세요.';
+ let cp=Promise.resolve(false);try{cp=navigator.clipboard.writeText(HOME).then(()=>true,()=>false)}catch{}
+ if(window.gtag)gtag('event','share',{method:'instagram_story',content_type:'playlist'});
+ if(canShare()){try{await navigator.share({files:[shot]})}catch{}say(await cp)}else{const a=el('a');a.href=$('pv').firstChild.src;a.download=shot.name;a.click();$('cm').textContent=(await cp)?'사진을 저장했어요. 홈페이지 주소도 복사해 두었으니, 스토리의 링크 스티커에 붙여넣어 주세요.':'사진을 저장했어요. 스토리에 올려주세요.'}};
+const cardShut=()=>{made++;card.hidden=true;const u=$('pv').firstChild;if(u)URL.revokeObjectURL(u.src);root.classList.remove('lock');stay(held)};
+$('cx').onclick=cardShut;card.onkeydown=e=>{if(e.key==='Escape')cardShut()};
 rows();document.fonts.ready.then(fit);live();
 // 안쪽 페이지: 주소 끝의 #about, #steps, #faq 로 열리고 뒤로 가기로 닫힌다
 let sheet=null,back=0,went=false;const PG=['about','steps','faq','blog','privacy'];
@@ -415,10 +461,10 @@ function route(){const h=location.hash.slice(1),n=PG.includes(h)?$('pg-'+h):null
  if(n){begin();n.hidden=false;n.scrollTop=0;root.classList.add('lock');n.focus({preventScroll:true})}else{root.classList.remove('lock');stay(back)}}
 document.querySelectorAll('.go2,a.in').forEach(a=>a.onclick=e=>{e.preventDefault();if(sheet){history.replaceState(null,'',a.hash);route();return}back=scrollY;went=true;location.hash=a.hash});
 const leave=()=>{if(went){went=false;history.back()}else{history.replaceState(null,'',location.pathname);route()}};
-document.querySelectorAll('.pg').forEach(p=>{p.querySelector('.back').onclick=leave;p.onkeydown=e=>{if(e.key==='Escape')leave()};const k=p.querySelector('.book');if(k)k.onclick=()=>{leave();setTimeout(()=>scrollTo({top:($('form').hidden?$('done'):$('form')).offsetTop+end.offsetTop-90,behavior:calm?'auto':'smooth'}),250)}});
+document.querySelectorAll('.pg').forEach(p=>{p.querySelector('.back').onclick=leave;p.onkeydown=e=>{if(e.key==='Escape')leave()};const k=p.querySelector('.book');if(k)k.onclick=()=>{going=1;leave();gate(true);setTimeout(()=>going=0,2800);setTimeout(()=>{hold++;scrollTo({top:($('form').hidden?$('done'):$('form')).offsetTop+end.offsetTop-90,behavior:calm?'auto':'smooth'})},250)}});
 addEventListener('hashchange',route);if(location.hash)route();
 // 다른 글의 '상담 신청' 버튼은 /#reserve 로 와서 예약 칸이 바로 열린다
-if(location.hash==='#reserve')requestAnimationFrame(()=>{begin();scrollTo(0,end.offsetTop-84)});
+if(location.hash==='#reserve')requestAnimationFrame(()=>{begin();going=1;gate(true);cur=END;scrollTo(0,end.offsetTop-84);setTimeout(()=>going=0,1500)});
 // 블로그 새 글: blog.json 은 블로그에 글이 올라오면 저절로 바뀐다
 fetch('/read/blog.json').then(r=>r.json()).then(({posts:B})=>{const day=d=>{const[y,m,n]=d.split('-');return`${y===String(new Date().getFullYear())?'':y+'년 '}${+m}월 ${+n}일`};
  const item=o=>{const a=el('a','post');a.href=o.u;a.target='_blank';a.rel='noopener';a.append(el('b','',o.t));if(o.s)a.append(el('span','',o.s));const t=el('time','',day(o.d));t.dateTime=o.d;a.append(t);return a};
