@@ -431,7 +431,7 @@ $('shut').onclick=shut;$('q').oninput=look;box.onkeydown=e=>{if(e.key==='Escape'
 // 노래를 누르면 바로 정해진다: 창이 닫히고, 표지가 LP 가운데에 놓여 돌면서 그 노래가 나온다. 다음 노래도 한 곡씩 같은 방식(모두 세 곡까지)
 function take(o){let m=MINE.find(x=>same(x,o));if(!m){if(MINE.length>=MAX)return;MINE.push(m=o)}play(m);hear(m);rows();shut()}
 // 공유 그림(1080x1920): 맨 위 1번 노래의 앨범이 LP가 되고, 쪽지에 고른 노래들이 적힌다
-const card=$('card'),HOME='https://befreeherekr.com/?utm_source=instagram&utm_medium=story&utm_campaign=playlist';let shot=null,made=0;
+const card=$('card'),HOME='https://befreeherekr.com/?utm_source=share',SAY='나의 장례식 플레이리스트를 만들어봤어요.\n들어와서 함께 참여해보세요!\n'+HOME;let shot=null,made=0;
 const pic=(u,x)=>new Promise(r=>{const i=new Image;if(x)i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 const cover=c=>c.img?pic(c.img.replace('400x400','600x600'),1):c.n!=null?pic(`/home/s${c.n/36|0}.jpg`):null;
 async function paint(){const L=MINE.slice(),top=L[0],F=document.fonts,B='"Gowun Batang",serif';
@@ -460,10 +460,10 @@ async function paint(){const L=MINE.slice(),top=L[0],F=document.fonts,B='"Gowun 
 const canShare=()=>!!(shot&&navigator.canShare&&navigator.canShare({files:[shot]}));
 $('ig').onclick=async()=>{held=scrollY;card.hidden=false;root.classList.add('lock');$('pv').replaceChildren();$('cgo').disabled=true;$('cm').textContent='';shot=null;const me=++made;
  try{const b=await paint();if(me!==made)return;shot=new File([b],'나의-장례식-플레이리스트.jpg',{type:'image/jpeg'});const i=el('img');i.alt='나의 장례식 플레이리스트: '+MINE.map(o=>`${o.t} ${o.a}`).join(', ');i.src=URL.createObjectURL(b);$('pv').replaceChildren(i);$('cgo').disabled=false}catch{if(me===made)$('cm').textContent='그림을 만들지 못했어요. 닫고 다시 눌러주세요.'}};
-// 폰의 공유 창을 연다(자주 연락하는 사람과 앱이 나온다). 홈페이지 주소는 미리 복사해 둔다
+// 폰의 공유 창을 연다(자주 연락하는 사람과 앱이 나온다). 초대 문구와 주소를 사진과 같이 넘기고, 글을 안 받는 앱을 위해 미리 복사도 해 둔다
 $('cgo').onclick=async()=>{if(window.gtag)gtag('event','share',{method:'sheet',content_type:'playlist'});
- let cp=Promise.resolve(false);try{cp=navigator.clipboard.writeText(HOME).then(()=>true,()=>false)}catch{}
- if(canShare()){cp.then(ok=>{if(ok)$('cm').textContent='홈페이지 주소도 복사해 두었어요. 함께 붙여넣어 보내보세요.'});try{await navigator.share({files:[shot]})}catch{}return}
+ let cp=Promise.resolve(false);try{cp=navigator.clipboard.writeText(SAY).then(()=>true,()=>false)}catch{}
+ if(canShare()){cp.then(ok=>{if(ok)$('cm').textContent='초대 문구와 주소도 복사해 두었어요. 사진만 갔다면 붙여넣어 보내주세요.'});try{await navigator.share({files:[shot],text:SAY})}catch{}return}
  if(TOUCH){$('cm').textContent='여기서는 공유 창이 열리지 않아요. 사진을 저장해서 보내주세요.';return}
  const a=el('a');a.href=$('pv').firstChild.src;a.download=shot.name;a.click();$('cm').textContent='사진을 저장했어요.'};
 const cardShut=()=>{made++;card.hidden=true;const u=$('pv').firstChild;if(u)URL.revokeObjectURL(u.src);root.classList.remove('lock');stay(held)};
