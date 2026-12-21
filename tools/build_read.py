@@ -48,18 +48,37 @@ for room,(name,url) in ROOMS.items():
         s = s.replace('<!-- 다른 이야기 -->', t + '<!-- 다른 이야기 -->', 1)
     path.write_text(s, encoding='utf-8')
 
+# posts.json 에 적지 않은 글도 사이트맵에 있으면 글 모음에 넣는다(빠뜨려서 아무 데서도 안 이어지는 글이 없게)
+known = {p['url'] for p in posts} | {'/privacy.html'}
+for u, d in re.findall(r'<loc>https://befreeherekr\.com(/[^<]+\.html)</loc><lastmod>([\d-]+)', (ROOT/'sitemap.xml').read_text(encoding='utf-8')):
+    f = ROOT/u.lstrip('/')
+    if u in known or not f.exists(): continue
+    title = html.unescape(re.search(r'<title>(.*?)</title>', f.read_text(encoding='utf-8'), re.S)[1]).replace(' | 비프리히어', '').strip()
+    tag = '반려동물' if '강아지' in title else '유골 커스텀' if '유골에' in title or '유골 LP' in title else '생전추모식' if '생전추모식' in title else '장례 안내'
+    posts.append({'url': u, 'tag': tag, 'date': d, 'rooms': [], 'title': title, 'desc': ''})
+
 # 모음 페이지
 faq = (ROOT/'faq.html').read_text(encoding='utf-8')
 footer = re.search(r'<!-- 다른 이야기 -->.*?</footer>', faq, flags=re.S).group(0)
 
 BAND='<div class="home"><a href="/">처음으로 </a></div>\n'
 footer = re.sub(r'<section class="rooms".*?</section>', lambda m: BAND, footer, count=1, flags=re.S)
-TAGS = ['생전추모식', '유골 커스텀', '장례 안내', '자주 묻는 질문']
+TAGS = ['장례 안내', '생전추모식', '유골 커스텀', '반려동물', '자주 묻는 질문']
 tags = [t for t in TAGS if any(p['tag'] == t for p in posts)] + [t for t in dict.fromkeys(p['tag'] for p in posts) if t not in TAGS]
 items = ''.join(
     f'<section class="grp"><header><h2>{e(t)}</h2><span>{len([p for p in posts if p["tag"] == t])}</span></header>' +
     ''.join(f'<a class="row" href="{p["url"]}"><span>{e(p["title"])}</span></a>' for p in posts if p['tag'] == t) +
     '</section>' for t in tags)
+
+# 네이버 블로그 새 글(tools/update_blog.py 가 받아 둔 목록)
+blog = ROOT/'read/blog.json'
+news = json.loads(blog.read_text(encoding='utf-8'))['posts'][:20] if blog.exists() else []
+if news:
+    items += ('<section class="grp"><header><h2>블로그 새 글</h2></header>' +
+              ''.join(f'<a class="row" href="{e(p["u"])}" target="_blank" rel="noopener"><span>{e(p["t"])}</span></a>' for p in news) + '</section>')
+ld = json.dumps({'@context': 'https://schema.org', '@type': 'CollectionPage', 'url': 'https://befreeherekr.com/read/', 'name': '비프리히어 글 모음', 'inLanguage': 'ko',
+    'publisher': {'@id': 'https://befreeherekr.com/#org'},
+    'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p['title'], 'url': 'https://befreeherekr.com' + p['url']} for i, p in enumerate(posts)]}}, ensure_ascii=False)
 
 hub = f'''<!DOCTYPE html>
 <html lang="ko">
@@ -77,6 +96,7 @@ hub = f'''<!DOCTYPE html>
 <meta property="og:title" content="비프리히어 글 모음"/>
 <meta property="og:description" content="장례와 추모, 생전추모식 이야기를 일주일에 한두 편씩 올립니다."/>
 <meta property="og:image" content="https://befreeherekr.com/og-image.JPG"/>
+<script type="application/ld+json">{ld}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap" rel="stylesheet"/>
