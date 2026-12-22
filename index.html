@@ -299,6 +299,8 @@ const FN=193,FEND=6.4; // 영상 장면 수, 영상이 끝나는 스크롤 위�
 // LP 카메라: [내린 거리, 라벨 가운데가 놓일 화면 자리 x, y, 확대]. 첫 줄은 영상 끝과 똑같은 자리
 const LPC=()=>{const x=.5+(V0[0]-IW/2)*base/w,y=.5+(V0[1]-IH/2)*base/h;return[[0,x,y,V0[2]],[FEND+.04,x,y,V0[2]],...WIDE.matches?[[7.7,.47,.5,1]]:[[7.05,.5,.45,1.4],[7.2,.5,.45,1.4],[7.7,.5,.29*vh/h,.9]]]};
 const END=10.45,GATE=7.95; // GATE: 예약 버튼을 누르기 전에는 노래 고르는 화면까지만 내려간다
+// 노래 고르기까지 손으로 내리는 거리만 PACE 배로 줄인다(장면 순서와 숫자는 그대로). CUT: 그만큼 줄어든 길이
+const PACE=.7,CUT=GATE*(1-PACE),pos=g=>g<GATE*PACE?g/PACE:g+CUT;
 let opened=false,going=0;
 const MINE=[];
 const MOOD=['조용하고 엄숙하게','차분하고 따뜻하게','밝고 축제처럼','품위있고 격식있게','소박하고 자연스럽게','직접 적기'];
@@ -306,8 +308,8 @@ let vh=1,w=1,h=1,base=1,cur=0,last=0,started=false;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x*x*(3-2*x),ramp=(v,a,b)=>ease(clamp((v-a)/(b-a)));
 // 휴대폰은 주소창이 접히고 펴질 때마다 화면 높이가 바뀐다. 그때마다 길이를 다시 재면 보던 자리가 튀므로, 처음 잰 높이를 그대로 쓰고 폰을 돌릴 때만 다시 잰다
 const TOUCH=matchMedia('(pointer:coarse)').matches;
-function measure(){if(TOUCH){root.style.removeProperty('--h');root.style.setProperty('--h',stage.clientHeight+'px')}const at=scrollY/vh,was=vh;place();if(started&&was>1&&was!==vh&&at<END)scrollTo(0,at*vh)}
-function place(){w=art_.clientWidth;h=art_.clientHeight;vh=stage.clientHeight;if($('songs').isConnected)requestAnimationFrame(()=>fit());$('track').style.height=((opened?END:GATE)+1)*vh+'px';base=Math.max(w/IW,h/IH)}
+function measure(){if(TOUCH){root.style.removeProperty('--h');root.style.setProperty('--h',stage.clientHeight+'px')}const at=scrollY/vh,was=vh;place();if(started&&was>1&&was!==vh&&at<END-CUT)scrollTo(0,at*vh)}
+function place(){w=art_.clientWidth;h=art_.clientHeight;vh=stage.clientHeight;if($('songs').isConnected)requestAnimationFrame(()=>fit());$('track').style.height=((opened?END:GATE)-CUT+1)*vh+'px';base=Math.max(w/IW,h/IH)}
 // 영상: 스크롤한 만큼 장면을 넘긴다(아직 안 받아진 장면이면 가장 가까운 앞 장면)
 // 영상: 파일을 통째로 받아 두고, 스크롤 위치에 맞는 장면만 그때그때 풀어서 그린다. 여섯 장면마다 기준 장면이 있다
 const cx=$('film').getContext('2d',{alpha:false});let F=null,buf=null,loaded=0,dec=null,at=-1,want=-1,drawn=-1,busy=0,vid=null,seeking=false;
@@ -332,7 +334,7 @@ function spin(v,dt){const go=v>FEND&&v<END&&!calm&&(!on||!on.p||hr)?1:0;speed+=(
 const band=(v,a,b)=>Math.min(ramp(v,a,a+.35),1-ramp(v,b-.35,b));
 function text(id,o,dir){const s=$(id).style;s.opacity=o;s.visibility=o>.01?'visible':'hidden';s.transform=`translate3d(0,${dir*(1-o)*(calm?0:14)}px,0)`}
 function tick(now){const dt=Math.min(50,now-last||16);last=now;
- const g=Math.max(0,scrollY)/vh;cur=calm||Math.abs(g-cur)<.0004?g:cur+(g-cur)*(1-Math.exp(-dt/110));const v=cur;
+ const g=pos(Math.max(0,scrollY)/vh);cur=calm||Math.abs(g-cur)<.0004?g:cur+(g-cur)*(1-Math.exp(-dt/110));const v=cur;
  frame(v);lp(v);spin(v,dt);
  if(WIDE.matches)text('t0',1-ramp(v,1.55,1.95),-1);
  text('t1',band(v,2.15,3.55),v<2.8?1:-1);
