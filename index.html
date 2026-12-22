@@ -452,13 +452,12 @@ async function paint(o={}){const L=MINE.slice(),top=L[0]||{c:{}},F=document.font
  // 앨범에 가려진 바늘대 윗부분을 원래 그림에서 다시 얹는다
  const ARM=[[900,1261],[980,1248],[1060,1237],[1140,1227],[1220,1214],[1300,1201],[1380,1181],[1430,1165]];g.save();g.beginPath();ARM.forEach(([y,x],i)=>g[i?'lineTo':'moveTo']((x-26)*s,y*s-UP));[...ARM].reverse().forEach(([y,x])=>g.lineTo((x+26)*s,y*s-UP));g.closePath();g.clip();g.drawImage(bg,0,-UP,1080,1920);g.restore();
  // 손으로 자른 듯한 종이 쪽지: 노래와 가수
- const MH=MD?118:0,pw=868,ph=212+L.length*82+MH,edge=(ox,oy)=>{const q=[[0,3],[.31,-2],[.64,4],[1,0],[1.004,.36],[.998,.7],[1,1],[.7,.994],[.38,1.006],[0,1],[.003,.62],[-.003,.3]];g.beginPath();q.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](ox+x*pw,oy+(i<4?y:y*ph)));g.closePath()};
+ const MH=MD?66:0,pw=868,ph=212+L.length*82+MH,edge=(ox,oy)=>{const q=[[0,3],[.31,-2],[.64,4],[1,0],[1.004,.36],[.998,.7],[1,1],[.7,.994],[.38,1.006],[0,1],[.003,.62],[-.003,.3]];g.beginPath();q.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](ox+x*pw,oy+(i<4?y:y*ph)));g.closePath()};
  g.save();g.translate(106,1330-(L.length-1)*12-MH*.6);g.rotate(-.026);g.lineJoin='round';edge(13,15);g.fillStyle=INK;g.fill();edge(0,0);g.fillStyle='#F4EEDD';g.fill();g.strokeStyle=INK;g.lineWidth=6;g.stroke();
  const cut=(t,m)=>{if(g.measureText(t).width<=m)return t;while(t&&g.measureText(t+'…').width>m)t=t.slice(0,-1);return t.trimEnd()+'…'};
- g.fillStyle=INK;g.font='700 57px '+B;g.fillText(cut(TT,pw-112),56,96);
- L.forEach((o,i)=>{const y=184+i*82;g.textAlign='right';g.fillStyle='#6b5d45';g.font='400 33px '+B;const a=cut(o.a,290);g.fillText(a,pw-56,y);const aw=g.measureText(a).width;g.textAlign='left';g.fillStyle=INK;g.font='400 45px '+B;g.fillText(cut(o.t,pw-112-aw-36),56,y)});
- if(MD){const y=184+L.length*82-28;g.strokeStyle='rgba(27,26,23,.35)';g.lineWidth=2;g.beginPath();g.moveTo(56,y);g.lineTo(pw-56,y);g.stroke();g.fillStyle='#6b5d45';g.font='400 33px '+B;g.fillText('분위기',56,y+66);const mw=g.measureText('분위기').width;g.fillStyle=INK;g.font='400 45px '+B;g.textAlign='right';g.fillText(cut(MD,pw-112-mw-36),pw-56,y+66);g.textAlign='left'}
- g.fillStyle='#6b5d45';g.font='400 29px '+B;g.fillText('befreeherekr.com',56,ph-34);g.restore();
+ g.fillStyle=INK;g.font='700 57px '+B;g.fillText(cut(TT,pw-112),56,96);if(MD){g.fillStyle='#9a4a2a';g.font='400 35px '+B;g.fillText(cut(MD,pw-112),58,156);g.fillStyle=INK}
+ L.forEach((o,i)=>{const y=184+MH+i*82;g.textAlign='right';g.fillStyle='#6b5d45';g.font='400 33px '+B;const a=cut(o.a,290);g.fillText(a,pw-56,y);const aw=g.measureText(a).width;g.textAlign='left';g.fillStyle=INK;g.font='400 45px '+B;g.fillText(cut(o.t,pw-112-aw-36),56,y)});
+  g.fillStyle='#6b5d45';g.font='400 29px '+B;g.fillText('befreeherekr.com',56,ph-34);g.restore();
  return new Promise((r,x)=>c.toBlob(b=>b?r(b):x(),'image/jpeg',.93))}
 const canShare=()=>!!(shot&&navigator.canShare&&navigator.canShare({files:[shot]}));
 $('ig').onclick=async()=>{held=scrollY;card.hidden=false;root.classList.add('lock');$('pv').replaceChildren();$('cgo').disabled=true;$('cm').textContent='';shot=null;const me=++made;
@@ -507,7 +506,7 @@ $('form').onsubmit=async e=>{e.preventDefault();if(sending)return;const bad=[['n
   if(!sent){$('msg').innerHTML='예약이 전송되지 않았어요. 적으신 내용은 그대로 있으니 다시 눌러주시거나 <a href="tel:01089526368">전화</a>로 말씀해 주세요.';return}}
  $('dt').textContent=`${$('name').value.trim()}님의 장례 예약이 접수되었습니다.`;const row=(k,v)=>v.length?[el('dt','',k),...v.map(x=>el('dd','',x))]:[];
  $('dlp').hidden=!MINE.length;$('dlp').replaceChildren(...MINE.map(o=>{const d=el('div'),q=el('i'),k=el('u');art(k,o.c);q.append(k);d.append(q,el('b','',o.t),el('span','',o.a));return d}));$('dlp').style.gridTemplateColumns=`repeat(${MINE.length||1},minmax(0,${MINE.length>2?'1fr':'150px'}))`;$('dl').replaceChildren(...row('분위기',mood?[mood]:[]),...row('연락처',[$('tel').value]));$('told').textContent=LIVE?'':'시험 페이지라 실제로 접수되지는 않았어요.';
- const nm=$('name').value.trim(),say=`${nm}님의 장례식이 미리 준비되었어요.\n필요하실 때 비프리히어(010-8952-6368)로 연락주시면, 고른 노래와 분위기 그대로 장례를 함께합니다.\nhttps://befreeherekr.com/?utm_source=family`;let fam=null;
+ const nm=$('name').value.trim(),say=`${nm}님의 장례식이 미리 준비되었어요.\n필요하실 때 비프리히어로 연락주시면, 고른 노래와 분위기 그대로 장례를 함께합니다.\nhttps://befreeherekr.com/?utm_source=family`;let fam=null;
  if(MINE.length||mood)paint({title:nm+'님의 장례식',mood}).then(b=>{fam=new File([b],nm+'님의-장례식.jpg',{type:'image/jpeg'})}).catch(()=>{});
  $('tell').onclick=async()=>{if(window.gtag)gtag('event','share',{method:'sheet',content_type:'family'});const f=fam&&navigator.canShare&&navigator.canShare({files:[fam]});
   try{if(navigator.share){await navigator.share(f?{files:[fam],text:say}:{text:say});return}}catch(e){if(e.name==='AbortError')return}
